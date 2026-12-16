@@ -129,8 +129,9 @@ confident-sounding sentence with nothing behind it still validates.
 The implementation-reader's independence has the same shape of gap `SECURITY.md` already
 discloses for its Bash access: real tools, prompt-restricted rather than structurally restricted.
 It's told not to read the project's vision documents, and its own checkout contains them —
-nothing stops it from opening `README.md` the way `tools: []` used to fail to stop the
-vision-reader from reaching everything.
+nothing stops it from opening `README.md`. Both readers do start without any `CLAUDE.md` in
+context (`omitClaudeMd`, Claude Code 2.1.271 or later), so the project's own instructions file no
+longer arrives on either side unasked.
 
 resection catches drift between what's written and what's true. It does not catch drift between
 what's true and what should have been written but never was — a real bug can be found entirely by
@@ -175,6 +176,21 @@ skill, install/uninstall, `merge-descriptions`.
 own limits are stated above rather than papered over; a [gemot](https://github.com/justinstimatze/gemot)-based adjudication layer (multi-agent
 deliberation, in place of the orchestrating session judging flagged rows alone) for flagged
 rows is deferred until there's evidence the schema/diff loop is useful without it.
+
+## Prior art
+
+Drift checkers have multiplied in 2026. [spec-drift](https://docs.rs/crate/spec-drift/0.2.0)
+checks symbols named in Markdown against a Rust AST, compiles the examples, and labels its one
+LLM rule (`outdated_logic`) experimental. [NotarAI](https://github.com/davidroeca/notarai) keeps
+specs as structured YAML, runs an LLM-free `notarai check` in CI, and exports reconciliation
+prompts for any model. [DocGuard](https://cdn.jsdelivr.net/npm/docguard-cli@0.33.1/README.md)
+runs deterministic validators on every commit. All three work from documents written to be
+checked, or from claims a parser can pull out, and compare them with the code in one pass.
+
+resection is for the other case: a vision written in prose, for people, where the claims have to
+be read out by a model. What it adds is two readers that never see each other's work or the
+session's context, scoring the same claims independently, with the disagreement found by code
+rather than by a third model's judgement.
 
 ## License
 

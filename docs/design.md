@@ -109,8 +109,10 @@ Manual invocation stays available regardless of N. This doesn't reintroduce the 
   by empirical testing, with no vision document ever asserting the fact the code contradicted.
   Nothing in this design catches that shape of gap; it isn't drift from a claim, because there
   was no claim.
-- **The closed-book guarantee depends on a non-empty tools list, not an empty one.** Claude
-  Code treats a subagent's `tools: []` as equivalent to omitting the field entirely, granting
-  the full default tool set instead of zero. `resection-vision-reader.md` lists a single real,
-  file-and-network-free tool (`TaskStop`) instead, so the restriction is a platform-enforced
-  tool grant rather than the agent choosing to ignore tools it technically has.
+- **The closed-book guarantee is two settings, both enforced by Claude Code.**
+  `resection-vision-reader.md` lists a single file-and-network-free tool (`TaskStop`), because a
+  subagent whose tools list resolves to nothing usually fails to launch, and it sets
+  `omitClaudeMd: true` (Claude Code 2.1.271 or later), because without it every subagent starts
+  with the user's and the project's `CLAUDE.md` files in context. The implementation-reader sets
+  `omitClaudeMd` too: a project's `CLAUDE.md` is often vision material. On an older Claude Code
+  the field is ignored and both readers see those files.

@@ -2,6 +2,7 @@
 name: resection-implementation-reader
 description: Cold reader of a project's actual current implementation — source, tests, config, and observable running behavior via read-only commands. Given a project root and a fixed list of claims (not its own to add to or remove from), scores each by inspecting the real code, never the project's own docs about itself.
 tools: [Read, Grep, Glob, Bash]
+omitClaudeMd: true
 model: sonnet
 ---
 
